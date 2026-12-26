@@ -1,0 +1,9 @@
+# FUSeg 2021（Foot Ulcer Segmentation Challenge）转换所得 YOLO 分割数据集
+# 来源: https://github.com/uwm-bigdata/wound-segmentation
+# 原标注为二值 PNG 掩膜，由 scripts/convert_fuseg_to_yolo.py 提取轮廓转为多边形
+train: images/train
+val: images/val
+
+nc: 1
+names:
+  0: ulcer

@@ -1,0 +1,41 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "训练: 一键（基础档）",
+      "type": "shell",
+      "command": "python run_all.py",
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "训练: 一键（含分割训练）",
+      "type": "shell",
+      "command": "python run_all.py --yolo --epochs 5 --device cpu",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "训练: 冒烟验证",
+      "type": "shell",
+      "command": "python scripts/smoke_train_torch.py",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "数据: 生成合成数据集",
+      "type": "shell",
+      "command": "python scripts/make_synthetic_data.py",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "依赖: 安装 requirements",
+      "type": "shell",
+      "command": "python -m pip install -r requirements.txt",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    }
+  ]
+}

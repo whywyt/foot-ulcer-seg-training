@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.cache
+runs/
+!weights/
+data/ulcer/images/
+data/ulcer/labels/
+data/ulcer_real/images/
+data/ulcer_real/labels/
+data/smoke/
+.venv/
+.pytest_cache/

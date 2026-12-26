@@ -1,0 +1,16 @@
+# 足安随访 · 训练代码依赖
+#
+# 分两档：
+#   【基础档】只需 torch / torchvision —— 可跑「冒烟训练」与「增强可视化」
+#   【完整档】再加 ultralytics —— 可跑真正的 YOLOv8 训练
+#
+# Python 3.9+；如需 GPU，请按 pytorch.org 安装与显卡匹配的 CUDA 版 torch。
+
+# ---- 基础档（冒烟训练 + 增强伪特征可视化）----
+torch>=2.0
+torchvision>=0.15
+
+# ---- 完整档（真正的 YOLO 训练，make_synthetic_data / train.py 需要）----
+numpy>=1.24
+Pillow>=10.0
+ultralytics>=8.1.0
