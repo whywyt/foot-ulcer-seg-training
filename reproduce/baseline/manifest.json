@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "name": "zu-an-followup / FUSeg 2021 全量 10 轮分割训练复现基线",
+  "generated": "2026-12-26",
+  "source": "本机实测（原 ulcer_full 实验 + ulcer_full_repro 完整复现，逐轮指标一致）",
+  "environment": {
+    "python": "3.13.15",
+    "ultralytics": "8.4.251",
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "numpy": "2.5.4",
+    "Pillow": "13.0.0",
+    "opencv-python": "5.1.0.95",
+    "matplotlib": "3.10.3",
+    "scipy": "1.18.1",
+    "PyYAML": "6.0.5",
+    "psutil": "7.2.2",
+    "requests": "2.34.2",
+    "tqdm": "4.70.1",
+    "device": "cpu",
+    "note": "逐轮数值一致依赖 ultralytics/torch 版本、CPU 设备与 seed=0；GPU 或不同版本可能指标接近但不逐轮相同"
+  },
+  "inputs": {
+    "pretrained_weights": {
+      "candidates": ["weights/yolov8n-seg.pt", "yolov8n-seg.pt"],
+      "size": 7071756,
+      "sha256": "a7cd8f929e1903d78a12a48efecab430209f18dc46cb96c3599a5980c63c423c"
+    },
+    "dataset": {
+      "yaml": "data/ulcer_real/data.yaml",
+      "train_images": 810,
+      "val_images": 200,
+      "image_size": 512,
+      "nc": 1,
+      "names": {"0": "ulcer"},
+      "note": "FUSeg 2021 二值掩膜经 scripts/convert_fuseg_to_yolo.py 转为 YOLO 多边形；数据集不随复现包分发"
+    },
+    "baseline_csv": {
+      "path": "reproduce/baseline/results_ulcer_full_10ep.csv",
+      "size": 2047,
+      "sha256": "14a46753092f17e54e740dcc4dffc557dac090594e2d31e3ef90ae6b88d458aa"
+    }
+  },
+  "train_command": [
+    "python scripts/train.py",
+    "--data data/ulcer_real/data.yaml",
+    "--weights weights/yolov8n-seg.pt",
+    "--epochs 10",
+    "--imgsz 640",
+    "--batch 8",
+    "--device cpu",
+    "--workers 2",
+    "--patience 10",
+    "--optimizer AdamW",
+    "--lr0 0.0003",
+    "--aug-preset none",
+    "--name reproduce_run"
+  ],
+  "derived_hyperparams": {
+    "lrf": 0.01,
+    "weight_decay": 0.0005,
+    "warmup_epochs": 3.0,
+    "close_mosaic": 10,
+    "seed": 0,
+    "cos_lr": false,
+    "amp": false,
+    "deterministic": false,
+    "erasing": 0.4,
+    "mask_ratio": 4,
+    "overlap_mask": true,
+    "plots": true
+  },
+  "expected": {
+    "epochs": 10,
+    "peak_epoch": 7,
+    "peak_mask_mAP50": 0.88363,
+    "peak_mask_mAP50_95": 0.60412,
+    "epoch1_mask_mAP50": 0.23853,
+    "epoch10_mask_mAP50": 0.86279,
+    "best_val_mask_mAP50": 0.8834408590119077,
+    "best_val_mask_mAP50_95": 0.6045835545657379,
+    "best_val_box_mAP50": 0.892,
+    "metrics_columns": ["metrics/mAP50(M)", "metrics/mAP50-95(M)"],
+    "tolerance": 0.00001
+  },
+  "known_caveats": [
+    "权重文件字节可能不同：ultralytics 8.4.220 与 8.4.251 序列化差异（实测 best.pt 相差 192 B），但验证指标一致；不要以 SHA256 判定权重是否复现成功",
+    "0.8834 是 200 张内部 val 的验证结果，不是外部测试或临床性能",
+    "FUSeg 仓库无 LICENSE 文件，商用/对外发布/写入论文前须向 chuanbo@uwm.edu 书面确认",
+    "数据无拍摄距离与参照物，无法标定 cm²；无同一患者随访序列，无法验证改善/平台/恶化趋势"
+  ]
+}

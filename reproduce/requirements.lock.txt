@@ -1,0 +1,28 @@
+# 足安随访 · FUSeg 2021 10 轮分割训练【精确复现】依赖锁
+#
+# 与 requirements.txt（宽泛版本，用于日常开发）不同，本文件锁定本机实测版本。
+# 逐轮指标完全一致依赖 ultralytics / torch 版本、CPU 设备与 seed=0。
+#
+# 一键安装（Python 3.10+，建议 3.13）：
+#   pip install -r reproduce/requirements.lock.txt
+#
+# 若 torch 的 +cpu 本地版本号解析失败，改用 README 的两步法：
+#   pip install torch==2.15.0+cpu torchvision==0.29.2+cpu --index-url https://download.pytorch.org/whl/cpu
+#   pip install ultralytics==8.4.251 numpy==2.5.4 Pillow==13.0.0 \
+#               opencv-python==5.1.0.95 matplotlib==3.10.3 scipy==1.18.1 \
+#               PyYAML==6.0.5 psutil==7.2.2 requests==2.34.2 tqdm==4.70.1
+
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+torch==2.15.0+cpu
+torchvision==0.29.2+cpu
+ultralytics==8.4.251
+numpy==2.5.4
+Pillow==13.0.0
+opencv-python==5.1.0.95
+matplotlib==3.10.3
+scipy==1.18.1
+PyYAML==6.0.5
+psutil==7.2.2
+requests==2.34.2
+tqdm==4.70.1

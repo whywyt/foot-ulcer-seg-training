@@ -162,3 +162,21 @@ python scripts/check_dataset.py --data data/ulcer/data.yaml
   像素级标注的足部溃疡图像并按 `data/ulcer/data.yaml` 放置。
 - 真实数据须脱敏并经伦理审批，严禁包含可识别个人身份的信息。
 - 模型输出仅供医护人员参考，不构成诊断或治疗建议。
+
+
+---
+
+## 在另一台电脑复现 10 轮全量训练
+
+完整复现包见 [`reproduce/`](reproduce/README.md)：锁定的依赖版本、输入哈希、训练参数、
+10 轮逐轮指标基线，以及一键体检 / 下载数据 / 训练 / 比对脚本。
+
+```bash
+pip install -r reproduce/requirements.lock.txt
+python reproduce/reproduce.py check     # 环境 / 权重 / 数据体检
+python reproduce/reproduce.py data     # 下载并转换 FUSeg 2021（约 256 MB）
+python reproduce/reproduce.py all      # 一条龙：训练 + 逐轮比对 + 出报告
+```
+
+CPU 全量 10 轮约 2 小时；期望 mask mAP50 峰值 0.88363（第 7 轮），
+`best.pt` 验证 0.8834 / 0.6046。数据集不随仓库分发，许可条款见 `reproduce/README.md` 第 4 节。
