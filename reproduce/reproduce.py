@@ -145,7 +145,11 @@ def cmd_check() -> bool:
     bh = sha256(b) if b.is_file() else "<缺失>"
     bgood = b.is_file() and bh == bs["sha256"]
     print(f"  基线 CSV {b.relative_to(ROOT)}  sha256 {bh}  [{'OK' if bgood else '不匹配'}]")
-    ok &= bgood
+    if not bgood:
+        print("    [警告] 与基线哈希不同，常见于 Git 换行符转换（core.autocrlf）。")
+        print("           比对阶段按 CSV 内容解析、不依赖字节哈希，仍可继续；")
+        print("           如要严格一致，可设置 git config core.autocrlf false 后重新 clone。")
+        print("           注意：若文件被改动过，比对结论不可信，请从仓库重新取回。")
 
     st = dataset_stats()
     need = MANIFEST["inputs"]["dataset"]
